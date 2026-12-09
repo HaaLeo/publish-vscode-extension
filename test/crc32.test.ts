@@ -1,6 +1,6 @@
 'use strict';
+/* eslint-disable no-bitwise */
 import * as crypto from 'crypto';
-import * as zlib from 'zlib';
 import { expect } from 'chai';
 import { crc32 } from '@node-rs/crc32';
 describe('crc32 shim', () => {
@@ -21,15 +21,27 @@ describe('crc32 shim', () => {
     it('should hash strings as utf8.', () => {
         expect(crc32('äö/ü.txt')).to.equal(crc32(Buffer.from('äö/ü.txt', 'utf8')));
     });
-    it('should match zlib.crc32 for random buffers.', function() {
-        if (typeof zlib.crc32 !== 'function') {
-            this.skip();
+    it('should match an independent table-based reference for random buffers.', () => {
+        const table = new Uint32Array(256);
+        for (let n = 0; n < 256; n++) {
+            let c = n;
+            for (let k = 0; k < 8; k++) {
+                c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+            }
+            table[n] = c >>> 0;
         }
+        const reference = (buf: Uint8Array, init: number): number => {
+            let crc = ~init >>> 0;
+            for (const byte of buf) {
+                crc = table[(crc ^ byte) & 0xFF] ^ (crc >>> 8);
+            }
+            return ~crc >>> 0;
+        };
         for (let i = 0; i < 50; i++) {
             const data = crypto.randomBytes(Math.floor(Math.random() * 20000));
             const init = Math.floor(Math.random() * 0xFFFFFFFF);
-            expect(crc32(data)).to.equal(zlib.crc32(data));
-            expect(crc32(data, init)).to.equal(zlib.crc32(data, init));
+            expect(crc32(data)).to.equal(reference(data, 0));
+            expect(crc32(data, init)).to.equal(reference(data, init));
         }
     });
 });

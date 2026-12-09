@@ -4,5 +4,8 @@
   "description": "Pure JavaScript replacement for the subset of @node-rs/crc32 used by yauzl-promise, so the ncc bundle needs no native binding.",
   "main": "index.js",
   "types": "index.d.ts",
-  "license": "MIT"
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.2.0"
+  }
 }
