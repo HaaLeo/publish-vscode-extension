@@ -62,6 +62,8 @@ describe('createPackage', () => {
             packagePath: path.normalize('myPackagePath/testName-testVersion.vsix'),
             preRelease: true,
             dependencies: true,
+            allowPackageAllSecrets: true,
+            allowPackageEnvFile: true,
         });
     });
 

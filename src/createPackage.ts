@@ -32,7 +32,19 @@ async function createPackage(ovsxOptions: ActionOptions): Promise<string> {
 function _convertToVSCECreateVSIXOptions(options: ActionOptions, targetVSIXPath: string): IPackageOptions {
     // Shallow copy of options
     const { baseContentUrl, baseImagesUrl, yarn: useYarn, packagePath: cwd, preRelease, dependencies } = { ...options };
-    const result: IPackageOptions = { baseContentUrl, useYarn, baseImagesUrl, cwd, packagePath: targetVSIXPath, preRelease, dependencies };
+    // vsce >= 4 scans every package for secrets via a dynamic import of secretlint, which cannot be resolved
+    // inside the ncc bundle and makes vsce exit the process. Keep the scan disabled (v2.1.0 behavior).
+    const result: IPackageOptions = {
+        baseContentUrl,
+        useYarn,
+        baseImagesUrl,
+        cwd,
+        packagePath: targetVSIXPath,
+        preRelease,
+        dependencies,
+        allowPackageAllSecrets: true,
+        allowPackageEnvFile: true
+    };
 
     return result;
 }
