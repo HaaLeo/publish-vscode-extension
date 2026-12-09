@@ -6,21 +6,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
-### Added
-* `trustedPublishing` option to publish to both registries with the job's OIDC token instead of a personal access token [#79](https://github.com/HaaLeo/publish-vscode-extension/issues/79)
+[All Changes](https://github.com/HaaLeo/publish-vscode-extension/compare/v2.2.0...master)
 
-### BREAKING CHANGES
+## [v2.2.0](https://github.com/HaaLeo/publish-vscode-extension/tree/v2.2.0) 2026-12-09
+
+### Added
+
+* `trustedPublishing` option to publish to both registries with the job's OIDC token instead of a personal access token [#79](https://github.com/HaaLeo/publish-vscode-extension/issues/79)
+* `pat` is now optional. It is only required if `trustedPublishing` is not enabled and `dryRun` is not set.
+
+### Changed
+
 * Updated dependencies to
     * `@vscode/vsce@4.1.1`
     * `ovsx@1.4.0`
+* The vsce secret scan introduced in `@vscode/vsce@3.4.0` stays disabled (`allowPackageAllSecrets`, `allowPackageEnvFile`), as in v2.1.0.
 
-[All Changes](https://github.com/HaaLeo/publish-vscode-extension/compare/v2.1.0...master)
+### Notes
+
+Observable differences caused by the updated dependencies:
+
+* `ovsx` now aborts a request after 30 seconds of inactivity (v2.1.0 had no timeout). If the registry responds slowly after the upload, publishing fails with `No response from ... for 30000 ms`. Set the `OVSX_TIMEOUT` environment variable (milliseconds) on the step to raise it.
+* `vsce` no longer trusts SVG badges in the README from several defunct hosts, e.g. `travis-ci.org`. READMEs containing such badges are rejected with `SVGs are restricted in README.md`.
+* Language `aliases` are sanitised when they are turned into Marketplace tags (e.g. `Foo Lang` becomes `FooLang`).
+* New log lines, e.g. `ovsx` warns about packaging options that are ignored for an already packaged extension.
+
+[All Changes](https://github.com/HaaLeo/publish-vscode-extension/compare/v2.1.0...v2.2.0)
 
 ## [v2.1.0](https://github.com/HaaLeo/publish-vscode-extension/tree/v2.1.0) 2026-09-29
 
 * Upgraded the action's node version to v24 [#76](https://github.com/HaaLeo/publish-vscode-extension/issues/76) Contributed by [@s-h-a-d-o-w](https://github.com/s-h-a-d-o-w)
 
-[All Changes](https://github.com/HaaLeo/publish-vscode-extension/compare/v1.7.0...v2.0.0)
+[All Changes](https://github.com/HaaLeo/publish-vscode-extension/compare/v2.0.0...v2.1.0)
 
 ## [v2.0.0](https://github.com/HaaLeo/publish-vscode-extension/tree/v2.0.0) 2025-02-23
 

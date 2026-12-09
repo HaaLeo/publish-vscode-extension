@@ -82,12 +82,12 @@ jobs:
           node-version: 24
       - run: npm ci
       - name: Publish to Open VSX Registry
-        uses: HaaLeo/publish-vscode-extension@v3
+        uses: HaaLeo/publish-vscode-extension@v2
         id: publishToOpenVSX
         with:
           trustedPublishing: true
       - name: Publish to Visual Studio Marketplace
-        uses: HaaLeo/publish-vscode-extension@v3
+        uses: HaaLeo/publish-vscode-extension@v2
         with:
           trustedPublishing: true
           registryUrl: https://marketplace.visualstudio.com
