@@ -19,7 +19,7 @@ const compat = new FlatCompat({
 });
 
 export default [{
-    ignores: ["**/node_modules/", "**/dist/", "**/out/", "**/eslint.config.mjs", "coverage/**"],
+    ignores: ["**/node_modules/", "**/dist/", "**/shims/", "**/out/", "**/eslint.config.mjs", "coverage/**"],
 }, ...compat.extends(
     "eslint:recommended",
     "plugin:@typescript-eslint/recommended",
