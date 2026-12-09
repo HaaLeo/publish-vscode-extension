@@ -9,7 +9,8 @@
     "build": "npm run build:ncc && npm run build:test",
     "build:ncc": "ncc build src/index.ts --source-map --no-source-map-register",
     "build:test": "tsc -p tsconfig.json",
-    "lint": "eslint . --ext .ts"
+    "lint": "eslint . --ext .ts",
+    "test:smoke": "node test/smoke-test.js"
   },
   "repository": {
     "type": "git",

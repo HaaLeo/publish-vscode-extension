@@ -1,0 +1,20 @@
+{
+  "name": "smoke-test-extension",
+  "displayName": "Smoke Test Extension",
+  "description": "Minimal extension used to smoke test the bundled action.",
+  "version": "0.0.1",
+  "publisher": "smoke-test",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HaaLeo/publish-vscode-extension.git"
+  },
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": []
+}

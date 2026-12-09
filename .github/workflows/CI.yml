@@ -24,7 +24,7 @@ jobs:
           - macos-latest
           - windows-latest
         node:
-          - 20
+          - 24
     steps:
       - name: Checkout Source
         uses: actions/checkout@v4
@@ -34,10 +34,14 @@ jobs:
           node-version: ${{ matrix.node }}
       - name: Install Dependencies
         run: npm ci
+      - name: Smoke Test Committed Bundle
+        run: npm run test:smoke
       - name: Run Linter
         run: npm run lint
       - name: Build Code
         run: npm run build
+      - name: Smoke Test Built Bundle
+        run: npm run test:smoke
       - name: Run Unit Tests
         run: npm run test
       - name: Generate Coverage Report
@@ -66,7 +70,7 @@ jobs:
     needs:
       - build-lint-test
       - coverage
-    if: github.event_name == 'release'
+    if: github.event_name == 'release' && github.event.release.prerelease == false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
